@@ -1,0 +1,78 @@
+<script src="script.js"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Comfort - Distributor Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-truck"></i> Distributor Dashboard</h1>
+            <p>Welcome back, <span id="userName">Mike</span>! Manage warehouse and fulfill seller orders.</p>
+        </header>
+
+        <nav>
+            <a href="distributor-dashboard.html" class="active"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="distributor-inventory.html"><i class="fas fa-warehouse"></i> Warehouse</a>
+            <a href="distributor-orders.html"><i class="fas fa-truck-loading"></i> Incoming Orders</a>
+            <a href="distributor-reorders.html"><i class="fas fa-box-open"></i> Reorder Stock</a>
+            <a href="login.html" style="margin-left: auto;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+
+        <main>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-boxes"></i>
+                    <div class="stat-value">1,245</div>
+                    <div class="stat-label">Total Stock</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-exclamation-triangle" style="color: #B87D7D;"></i>
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">Low Stock Alerts</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <div class="stat-value">23</div>
+                    <div class="stat-label">Pending Orders</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-truck"></i>
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">Awaiting Manufacturer</div>
+                </div>
+            </div>
+
+            <section>
+                <h2><i class="fas fa-exclamation-triangle"></i> Low Stock Alerts</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Current Stock</th>
+                                <th>Reorder Level</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Winter Blanket</td>
+                                <td><span style="color: #B87D7D;">5</span></td>
+                                <td>20</td>
+                                <td><span class="status-badge status-pending">Low Stock</span></td>
+                                <td><button class="btn btn-warning btn-sm">Reorder</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

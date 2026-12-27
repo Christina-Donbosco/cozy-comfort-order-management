@@ -1,0 +1,222 @@
+<script src="script.js"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Comfort - Orders</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>
+                <i class="fas fa-blanket"></i>
+                Cozy Comfort Management System
+            </h1>
+            <p>Order Management</p>
+        </header>
+
+        <nav>
+            <a href="index.html">
+                <i class="fas fa-home"></i>
+                Dashboard
+            </a>
+            <a href="products.html">
+                <i class="fas fa-boxes"></i>
+                Products
+            </a>
+            <a href="orders.html" class="active">
+                <i class="fas fa-shopping-cart"></i>
+                Orders
+            </a>
+        </nav>
+
+        <main>
+            <!-- Alert Container -->
+            <div id="alertContainer"></div>
+
+            <!-- Order Type Tabs -->
+            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                <button class="btn btn-info active" onclick="loadOrders('all')">
+                    <i class="fas fa-list"></i> All Orders
+                </button>
+                <button class="btn btn-secondary" onclick="loadOrders('Seller')">
+                    <i class="fas fa-store"></i> Seller Orders
+                </button>
+                <button class="btn btn-secondary" onclick="loadOrders('Distributor')">
+                    <i class="fas fa-truck"></i> Distributor Orders
+                </button>
+                <button class="btn btn-secondary" onclick="loadOrders('Manufacturer')">
+                    <i class="fas fa-industry"></i> Manufacturer Orders
+                </button>
+            </div>
+
+            <!-- Create New Order Form -->
+            <section>
+                <h2>
+                    <i class="fas fa-cart-plus"></i>
+                    Create New Order
+                </h2>
+                <div class="form-container">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="orderType">
+                                <i class="fas fa-user-tie"></i>
+                                Order Type
+                            </label>
+                            <select id="orderType">
+                                <option value="Seller">Seller Order</option>
+                                <option value="Distributor">Distributor Order</option>
+                                <option value="Manufacturer">Manufacturer Order</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerName">
+                                <i class="fas fa-user"></i>
+                                Customer Name
+                            </label>
+                            <input type="text" id="customerName" placeholder="Enter customer name" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productSelect">
+                                <i class="fas fa-box"></i>
+                                Select Product
+                            </label>
+                            <select id="productSelect">
+                                <option value="">Loading products...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="orderQuantity">
+                                <i class="fas fa-sort-numeric-up"></i>
+                                Quantity
+                            </label>
+                            <input type="number" id="orderQuantity" min="1" value="1" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerAddress">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Delivery Address
+                        </label>
+                        <textarea id="customerAddress" rows="2" placeholder="Enter delivery address" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">
+                            <i class="fas fa-phone"></i>
+                            Phone Number
+                        </label>
+                        <input type="tel" id="customerPhone" placeholder="Enter phone number" required>
+                    </div>
+                    <button class="btn btn-success" onclick="createOrder()">
+                        <i class="fas fa-check-circle"></i>
+                        Create Order
+                    </button>
+                </div>
+            </section>
+
+            <!-- Orders List -->
+            <section>
+                <h2>
+                    <i class="fas fa-clipboard-list"></i>
+                    Orders List
+                </h2>
+                <div style="margin-bottom: 20px; display: flex; gap: 10px; justify-content: space-between;">
+                    <button class="btn btn-info" onclick="loadOrders()">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh Orders
+                    </button>
+                    <div>
+                        <input type="text" id="searchOrder" placeholder="Search orders..." style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                        <button class="btn btn-secondary" onclick="searchOrders()">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-hashtag"></i> ID</th>
+                                <th><i class="fas fa-user"></i> Customer</th>
+                                <th><i class="fas fa-box"></i> Product</th>
+                                <th><i class="fas fa-sort-numeric-up"></i> Qty</th>
+                                <th><i class="fas fa-circle"></i> Status</th>
+                                <th><i class="fas fa-user-tie"></i> Type</th>
+                                <th><i class="fas fa-calendar"></i> Date</th>
+                                <th><i class="fas fa-cog"></i> Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTable">
+                            <tr>
+                                <td colspan="8" class="text-center">
+                                    <div class="loading">
+                                        <i class="fas fa-spinner"></i>
+                                        <p>Loading orders...</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>
+                <i class="fas fa-copyright"></i> 2024 Cozy Comfort. All rights reserved.
+            </p>
+        </footer>
+    </div>
+
+    <!-- Edit Order Modal -->
+    <div id="editOrderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>
+                    <i class="fas fa-edit"></i>
+                    Edit Order
+                </h3>
+                <button class="close" onclick="closeEditOrderModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editOrderId">
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="editCustomerName" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="editProductName" class="form-control">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" id="editQuantity" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="editStatus">
+                            <option value="Pending">Pending</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Shipped">Shipped</option>
+                            <option value="Delivered">Delivered</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeEditOrderModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="updateOrder()">Update Order</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

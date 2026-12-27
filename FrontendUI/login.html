@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Comfort - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--bg-darker) 0%, var(--background) 100%);
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: var(--bg-lighter);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+            .auth-header i {
+                font-size: 3.5em;
+                color: var(--primary);
+                margin-bottom: 15px;
+            }
+
+            .auth-header h1 {
+                color: var(--text-primary);
+                font-size: 2em;
+                margin-bottom: 5px;
+            }
+
+            .auth-header p {
+                color: var(--text-secondary);
+                font-size: 0.95em;
+            }
+
+        .auth-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 15px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+            .auth-tab i {
+                margin-right: 8px;
+                color: var(--primary);
+            }
+
+            .auth-tab:hover {
+                color: var(--text-primary);
+                background: var(--bg-dark);
+            }
+
+            .auth-tab.active {
+                color: var(--text-primary);
+                background: var(--bg-dark);
+                border-bottom: 2px solid var(--primary);
+            }
+
+        .auth-form {
+            display: none;
+        }
+
+            .auth-form.active {
+                display: block;
+            }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 8px;
+                color: var(--text-secondary);
+                font-size: 0.9em;
+                font-weight: 500;
+            }
+
+                .form-group label i {
+                    margin-right: 8px;
+                    color: var(--primary);
+                }
+
+            .form-group input,
+            .form-group select {
+                width: 100%;
+                padding: 14px 16px;
+                background: var(--bg-dark);
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                color: var(--text-primary);
+                font-size: 1em;
+                transition: all 0.2s;
+            }
+
+                .form-group input:focus,
+                .form-group select:focus {
+                    outline: none;
+                    border-color: var(--primary);
+                    box-shadow: 0 0 0 3px rgba(155, 79, 79, 0.2);
+                }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(155, 79, 79, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 30px;
+            color: var(--primary);
+            font-size: 0.9em;
+            margin: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+            .role-badge:hover,
+            .role-badge.selected {
+                background: var(--primary);
+                color: var(--text-primary);
+            }
+
+        .role-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 15px 0;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-secondary);
+        }
+
+            .auth-footer a {
+                color: var(--primary);
+                text-decoration: none;
+                font-weight: 500;
+            }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <i class="fas fa-blanket"></i>
+                <h1>Cozy Comfort</h1>
+                <p>Login to access your dashboard</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchTab('login')">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <button class="auth-tab" onclick="switchTab('register')">
+                    <i class="fas fa-user-plus"></i> Register
+                </button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <div id="loginForm" class="auth-form active">
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    Don't have an account? <a href="#" onclick="switchTab('register')">Register</a>
+                </div>
+            </div>
+
+            <!-- REGISTER FORM -->
+            <div id="registerForm" class="auth-form">
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="regName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="regEmail" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="regPassword" placeholder="Create a password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-user-tag"></i> Select Role</label>
+                        <div class="role-container">
+                            <span class="role-badge" onclick="selectRole('Manufacturer')">
+                                <i class="fas fa-industry"></i> Manufacturer
+                            </span>
+                            <span class="role-badge" onclick="selectRole('Distributor')">
+                                <i class="fas fa-truck"></i> Distributor
+                            </span>
+                            <span class="role-badge" onclick="selectRole('Seller')">
+                                <i class="fas fa-store"></i> Seller
+                            </span>
+                        </div>
+                        <input type="hidden" id="selectedRole">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Register
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    Already have an account? <a href="#" onclick="switchTab('login')">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== TAB SWITCHING =====
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.auth-tab');
+            const forms = document.querySelectorAll('.auth-form');
+
+            tabs.forEach(t => t.classList.remove('active'));
+            forms.forEach(f => f.classList.remove('active'));
+
+            if (tab === 'login') {
+                tabs[0].classList.add('active');
+                document.getElementById('loginForm').classList.add('active');
+            } else {
+                tabs[1].classList.add('active');
+                document.getElementById('registerForm').classList.add('active');
+            }
+        }
+
+        // ===== SELECT ROLE =====
+        function selectRole(role) {
+            document.querySelectorAll('.role-badge').forEach(r => r.classList.remove('selected'));
+            event.target.classList.add('selected');
+            document.getElementById('selectedRole').value = role;
+        }
+
+        // ===== HANDLE LOGIN =====
+        function handleLogin(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            // Simple validation
+            if (!email || !password) {
+                alert('Please enter both email and password');
+                return;
+            }
+
+            // Demo login - In real app, this would call your API
+            if (email.includes('seller') || email === 'seller@test.com') {
+                window.location.href = 'seller-dashboard.html';
+            } else if (email.includes('distributor') || email === 'distributor@test.com') {
+                window.location.href = 'distributor-dashboard.html';
+            } else if (email.includes('manufacturer') || email === 'manufacturer@test.com') {
+                window.location.href = 'manufacturer-dashboard.html';
+            } else {
+                alert('Invalid credentials. Try: seller@test.com, distributor@test.com, or manufacturer@test.com');
+            }
+        }
+
+        // ===== HANDLE REGISTER =====
+        function handleRegister(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const role = document.getElementById('selectedRole').value;
+
+            if (!name || !email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            if (!role) {
+                alert('Please select a role');
+                return;
+            }
+
+            alert('Registration successful! Please login with your credentials.');
+            switchTab('login');
+
+            // Clear registration form
+            document.getElementById('regName').value = '';
+            document.getElementById('regEmail').value = '';
+            document.getElementById('regPassword').value = '';
+            document.getElementById('selectedRole').value = '';
+            document.querySelectorAll('.role-badge').forEach(r => r.classList.remove('selected'));
+        }
+    </script>
+</body>
+</html>

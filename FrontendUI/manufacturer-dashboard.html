@@ -1,0 +1,82 @@
+<script src="script.js"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Comfort - Manufacturer Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-industry"></i> Manufacturer Dashboard</h1>
+            <p>Welcome back, <span id="userName">Sarah</span>! Manage production and fulfill distributor requests.</p>
+        </header>
+
+        <nav>
+            <a href="manufacturer-dashboard.html" class="active"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="manufacturer-products.html"><i class="fas fa-cog"></i> Manage Products</a>
+            <a href="manufacturer-orders.html"><i class="fas fa-clipboard-list"></i> Production Orders</a>
+            <a href="manufacturer-capacity.html"><i class="fas fa-chart-line"></i> Production Capacity</a>
+            <a href="login.html" style="margin-left: auto;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+
+        <main>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-cogs"></i>
+                    <div class="stat-value">85%</div>
+                    <div class="stat-label">Production Capacity</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Orders in Queue</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="stat-value">45</div>
+                    <div class="stat-label">Completed This Month</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-truck"></i>
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Ready to Ship</div>
+                </div>
+            </div>
+
+            <section>
+                <h2><i class="fas fa-clipboard-list"></i> Production Queue</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Distributor</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#MFG-001</td>
+                                <td>Winter Blanket</td>
+                                <td>100</td>
+                                <td>ABC Distributors</td>
+                                <td>2024-03-01</td>
+                                <td><span class="status-badge status-approved">In Production</span></td>
+                                <td><button class="btn btn-success btn-sm">Complete</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
